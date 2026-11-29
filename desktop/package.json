@@ -1,0 +1,16 @@
+{
+  "name": "vitallink-desktop",
+  "productName": "VitalLink",
+  "version": "1.0.0",
+  "description": "VitalLink Wearable Vitals Monitoring Desktop Application",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "package": "electron-packager . VitalLink --platform=win32 --arch=x64 --out=release/v3 --overwrite --icon=icon.ico --extra-resource=backend --ignore=^/release --ignore=^/backend"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.0",
+    "electron": "^33.4.0"
+  }
+}

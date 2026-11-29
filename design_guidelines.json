@@ -1,0 +1,158 @@
+{
+  "app_name": "VitalLink",
+  "personality": "1 iOS-Native Clean (Warm clinical editorial hybrid)",
+  "personality_one_liner": "Calm, precision-engineered health monitoring that turns complex ESP32 wearable sensor streams into a warm, glanceable clinical companion.",
+  "color": {
+    "surface": "#F9F8F6",
+    "onSurface": "#1A1C1E",
+    "surfaceSecondary": "#FFFFFF",
+    "onSurfaceSecondary": "#1A1C1E",
+    "surfaceTertiary": "#F0EDE6",
+    "onSurfaceTertiary": "#3A3F44",
+    "surfaceInverse": "#111315",
+    "onSurfaceInverse": "#F9F8F6",
+    "brand": "#1C6562",
+    "brandPrimary": "#1C6562",
+    "onBrandPrimary": "#FFFFFF",
+    "brandSecondary": "#3D8582",
+    "onBrandSecondary": "#FFFFFF",
+    "brandTertiary": "#E0F2F1",
+    "onBrandTertiary": "#0B3836",
+    "success": "#2E7D32",
+    "onSuccess": "#FFFFFF",
+    "warning": "#ED6C02",
+    "onWarning": "#FFFFFF",
+    "error": "#D32F2F",
+    "onError": "#FFFFFF",
+    "info": "#0288D1",
+    "onInfo": "#FFFFFF",
+    "border": "#E4E0D8",
+    "borderStrong": "#1C6562",
+    "divider": "#EAE6DF",
+    "muted": "#70767D",
+    "onBrand": "#FFFFFF"
+  },
+  "typography": {
+    "displayFontFamily": "Plus Jakarta Sans",
+    "textFontFamily": "Geist",
+    "scale": {
+      "sm": 12,
+      "base": 14,
+      "lg": 16,
+      "xl": 20,
+      "2xl": 24
+    }
+  },
+  "spacing": {
+    "rule": "Generous iOS vertical rhythm, 16px screen padding, 12-16px card spacing, compact touch targets >= 44pt",
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24,
+    "2xl": 32,
+    "3xl": 48
+  },
+  "radius_tokens": {
+    "sm": 6,
+    "md": 12,
+    "lg": 20,
+    "pill": 999
+  },
+  "shadow_tier": "1",
+  "navigation": "bottom_tabs",
+  "icon_set": "Ionicons",
+  "glassmorphism": {
+    "enabled": true,
+    "do's": [
+      "Use frosted glass on sticky headers and bottom tab bar",
+      "Apply subtle translucent white tint over hero status cards"
+    ],
+    "dont's": [
+      "Never blur input fields or dense list items",
+      "Never allow low-contrast text over glass without a solid tinted base"
+    ]
+  },
+  "platform_libraries": {
+    "glass": {
+      "ios": "expo-glass-effect",
+      "android": "expo-blur",
+      "low_end_android_fallback": "solid surfaceSecondary"
+    },
+    "image": "expo-image",
+    "blur": "expo-blur",
+    "bottom_sheet": "@gorhom/bottom-sheet",
+    "animation": "react-native-reanimated",
+    "gesture": "react-native-gesture-handler"
+  },
+  "screens": [
+    {
+      "name": "Auth",
+      "purpose": "Secure email/password and Google sign-in onboarding with medical disclaimer notice.",
+      "states": {
+        "loading": "Centered brand spinner over cream canvas",
+        "empty": "Clean form inputs with validation prompts",
+        "error": "Inline toast alert for invalid credentials"
+      },
+      "layout": "Vertical stack with top brand logo, welcome typography, segmented tab for sign-in vs sign-up, email/password inputs, Google SSO button, and clear non-medical disclaimer footer."
+    },
+    {
+      "name": "DeviceConnection",
+      "purpose": "ESP32 wristband bluetooth pairing status, battery indicator, demo mode toggle, and connection diagnostics.",
+      "states": {
+        "loading": "Scanning animation with pulse radar ring",
+        "empty": "No wristband discovered state with 'Scan Again' CTA",
+        "error": "Connection timeout banner with troubleshooting guide"
+      },
+      "layout": "Header with connection status pill, interactive wristband radar card, battery voltage meter (3.85V / 87%), demo mode override banner, and hardware specs accordion."
+    },
+    {
+      "name": "LiveDashboard",
+      "purpose": "Real-time vitals monitoring (heart rate, body temperature, battery) with interactive graphs and alert indicators.",
+      "states": {
+        "loading": "Skeleton card placeholders for live telemetry",
+        "empty": "Demo mode banner indicating simulated vitals until wristband connects",
+        "error": "Sensor offline banner with auto-reconnect trigger"
+      },
+      "layout": "Top sticky status banner, hero heart rate card with real-time SVG line chart, 2-column secondary metrics grid (Body Temp 36.8C, Battery 87%), recent alert ticker, and sticky bottom navigation."
+    },
+    {
+      "name": "HistoryReadings",
+      "purpose": "Historical biometric logs and CSV export tools filtered by day, week, or threshold breaches.",
+      "states": {
+        "loading": "List skeleton with animated rows",
+        "empty": "Illustration + 'No logs recorded for this timeframe' + Export sample data CTA",
+        "error": "Failed to sync historical records with retry button"
+      },
+      "layout": "Filter pill row (Today, 7D, 30D, Alerts), chronological grouped list of telemetry snapshots with anomaly tags, and floating export summary bar."
+    },
+    {
+      "name": "EmergencyWorkflow",
+      "purpose": "Emergency contact management and one-tap hospital notification workflow with email templates.",
+      "states": {
+        "loading": "Loading contact directory and hospital dispatcher status",
+        "empty": "Illustration + 'No emergency contacts added yet' + 'Add Contact' CTA",
+        "error": "Failed to dispatch hospital alert with offline retry queue"
+      },
+      "layout": "Emergency SOS dispatch banner, primary emergency contacts card list with quick-call/email actions, hospital notification dispatcher modal trigger, and incident dispatch log."
+    },
+    {
+      "name": "ProfileSettings",
+      "purpose": "Patient profile details, configurable vital thresholds, and patient emergency QR code generator.",
+      "states": {
+        "loading": "Profile skeleton loader",
+        "empty": "Setup profile prompt",
+        "error": "Failed to save threshold settings with revert option"
+      },
+      "layout": "Profile header avatar, patient medical ID summary, interactive QR code card for emergency responders, threshold slider configurations (HR max 120bpm, Temp max 38.5C), and disclaimer notice."
+    }
+  ],
+  "images": {
+    "medical_dashboard_hero": {
+      "url": "https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?q=80&w=1000&auto=format&fit=crop",
+      "dark": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1000&auto=format&fit=crop",
+      "alt": "Medical monitoring telemetry background"
+    }
+  },
+  "instructions_to_main_agent": "Build VitalLink mobile app as a clean, premium healthcare monitoring interface for the ESP32 wristband prototype. Ensure demo mode is clearly indicated when wristband is disconnected. Implement secure auth, Bluetooth/ESP32 connection state, live heart rate & temperature graphs, emergency contact workflow with hospital email simulation, threshold settings, and patient emergency QR code. Follow iOS-native spacing, semantic color tokens (no banned blue/purple hues), and ensure touch targets >= 44pt."
+}

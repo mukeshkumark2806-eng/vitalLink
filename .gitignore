@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.db
+.venv/
+venv/
+.pytest_cache/
+
+# Node / Expo / Desktop
+node_modules/
+dist/
+web-build/
+desktop/dist/
+desktop/release/
+desktop/backend/
+desktop/web-dist/
+frontend/ios/
+frontend/android/
+*.log
+
+# Environment secrets
+.env
+backend/.env
+frontend/.env

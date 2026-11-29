@@ -1,0 +1,85 @@
+name: Build iOS IPA (Unsigned for Sideloadly / AltStore)
+
+on:
+  workflow_dispatch:
+    inputs:
+      backend_url:
+        description: "Optional default backend URL (can also be changed inside the iPhone app)"
+        required: false
+        default: "http://127.0.0.1:8001"
+  push:
+    branches: [main, master]
+    paths:
+      - "frontend/**"
+      - ".github/workflows/ios-unsigned-ipa.yml"
+
+jobs:
+  build-ios-ipa:
+    name: Build VitalLink iOS (.ipa)
+    runs-on: macos-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: Generate iOS Xcode project
+        working-directory: frontend
+        run: npx expo prebuild --platform ios --non-interactive
+
+      - name: Install CocoaPods dependencies
+        working-directory: frontend/ios
+        run: pod install
+
+      - name: Archive unsigned iOS Release build
+        working-directory: frontend/ios
+        env:
+          EXPO_PUBLIC_BACKEND_URL: ${{ inputs.backend_url || 'http://127.0.0.1:8001' }}
+        run: |
+          set -euo pipefail
+          export NODE_BINARY="$(command -v node)"
+          WS=$(ls -d *.xcworkspace | head -n 1)
+          SCHEME="${WS%.xcworkspace}"
+          echo "Archiving workspace=$WS scheme=$SCHEME"
+          xcodebuild \
+            -workspace "$WS" \
+            -scheme "$SCHEME" \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$PWD/build/$SCHEME.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM="" \
+            clean archive
+
+      - name: Package VitalLink-unsigned.ipa
+        working-directory: frontend/ios
+        run: |
+          set -euo pipefail
+          APP_PATH=$(find build/*.xcarchive/Products/Applications -maxdepth 1 -name "*.app" | head -n 1)
+          test -n "$APP_PATH"
+          mkdir -p build/ipa/Payload
+          cp -R "$APP_PATH" build/ipa/Payload/
+          cd build/ipa
+          zip -r -q ../../VitalLink-unsigned.ipa Payload
+          ls -lh ../../VitalLink-unsigned.ipa
+
+      - name: Upload iOS IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: VitalLink-iOS-IPA
+          path: frontend/ios/VitalLink-unsigned.ipa
+          retention-days: 30
